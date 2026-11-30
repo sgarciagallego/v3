@@ -47,7 +47,7 @@ const deck = [
 const index = [
 	'[&_li:not(:last-child)]:mb-x5!',
 	'trimmed:[&_li:not(:last-child)]:mb-x6!',
-	'[&_ol_a:hover>h2]:bg-background-hover',
+	'[&_ol_a:hover:not(:active)>h2]:bg-background-hover',
 	'[&_ol_a:focus-visible]:outline-none',
 	'[&_ol_a:focus-visible>h2]:bg-tone-100',
 	'[&_ol_a:focus-visible>h2]:text-tone-0',
