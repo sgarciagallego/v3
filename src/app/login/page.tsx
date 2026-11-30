@@ -48,6 +48,9 @@ export default async function LoginPage() {
 					<h1 aria-label="Log in">🔐</h1>
 				</label>
 				<Prompt>{'Oh no, that’s not quite right!'}</Prompt>
+				<Prompt error="Configuration">
+					{'Something’s broken on my end. Try again later!'}
+				</Prompt>
 				<input
 					id="password"
 					name="password"
