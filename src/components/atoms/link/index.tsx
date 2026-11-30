@@ -14,7 +14,7 @@ const label =
 const brand: Record<string, string> = {
 	github: 'bg-brand-github',
 	linkedin: 'bg-brand-linkedin',
-	rss: 'bg-tone-100',
+	rss: 'bg-brand-rss',
 };
 
 type HyperlinkProps = React.ComponentPropsWithoutRef<'a'> & { href: string };
@@ -26,6 +26,31 @@ export default function Hyperlink({
 }: HyperlinkProps) {
 	const href = props.href;
 	const current = work.currentTech.find(obj => obj.href === href);
+	const network = social.find(obj => obj.href === href);
+
+	if (network) {
+		const external = !href.startsWith('/');
+
+		return (
+			<a
+				target={external ? '_blank' : undefined}
+				rel={external ? 'me noopener noreferrer' : undefined}
+				className={cn(properties, 'leading-[1.25em]', className)}
+				{...props}
+			>
+				<span
+					className={cn(
+						'mr-x3 inline-block h-x4 w-x4',
+						brand[network.name.toLowerCase()]
+					)}
+				/>
+				{children}
+				{external && (
+					<span className="sr-only"> (opens in a new tab)</span>
+				)}
+			</a>
+		);
+	}
 
 	if (href.startsWith('/')) {
 		return (
@@ -39,28 +64,6 @@ export default function Hyperlink({
 		return (
 			<a className={cn(properties, className)} {...props}>
 				{children}
-			</a>
-		);
-	}
-
-	const network = social.find(obj => obj.href === href);
-
-	if (network) {
-		return (
-			<a
-				target="_blank"
-				rel="me noopener noreferrer"
-				className={cn(properties, 'leading-[1.25em]', className)}
-				{...props}
-			>
-				<span
-					className={cn(
-						'mr-x3 inline-block h-x4 w-x4',
-						brand[network.name.toLowerCase()]
-					)}
-				/>
-				{children}
-				<span className="sr-only"> (opens in a new tab)</span>
 			</a>
 		);
 	}

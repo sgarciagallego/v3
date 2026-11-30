@@ -21,6 +21,7 @@ const properties = [
 	'[&_h2]:tracking-normal',
 	'[&_ol_p]:text-text',
 	'[&_ol_p]:text-sm',
+	'[&_ol_p]:font-mono',
 ].join(' ');
 
 const deck = [
