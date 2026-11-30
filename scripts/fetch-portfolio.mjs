@@ -46,6 +46,12 @@ for (const file of files) {
 	fs.copyFileSync(path.join(temp, file), path.join(target, file));
 }
 
+if (fs.existsSync(path.join(temp, 'media'))) {
+	fs.cpSync(path.join(temp, 'media'), path.join(target, 'media'), {
+		recursive: true,
+	});
+}
+
 fs.rmSync(temp, { recursive: true, force: true });
 process.stdout.write(
 	`[portfolio] Fetched ${files.length} case studies from ${repo}.\n`

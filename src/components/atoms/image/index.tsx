@@ -8,8 +8,22 @@ interface ImgProps extends Omit<ImageProps, 'width' | 'height'> {
 	alt: string;
 }
 
+const privatePrefix = '/portfolio/media/';
+
+function resolveImagePath(src: string) {
+	return src.startsWith(privatePrefix)
+		? path.join(
+				process.cwd(),
+				'content',
+				'portfolio',
+				'media',
+				src.slice(privatePrefix.length)
+			)
+		: path.join(process.cwd(), 'public', src);
+}
+
 async function getImageMetadata(src: string) {
-	const imagePath = path.join(process.cwd(), 'public', src);
+	const imagePath = resolveImagePath(src);
 	const sharpImage = sharp(imagePath);
 	const metadata = await sharpImage.metadata();
 	const placeholder = await sharpImage.resize(10).toBuffer();
@@ -32,6 +46,7 @@ export default async function Img(props: ImgProps) {
 		<Image
 			{...rest}
 			src={src}
+			unoptimized={src.startsWith(privatePrefix)}
 			quality={100}
 			alt={alt || ''}
 			placeholder="blur"
