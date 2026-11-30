@@ -9,7 +9,7 @@ export const spotlight: { name: string; href: string }[] = [
 	},
 	{
 		name: 'Origin Blank',
-		href: 'https://originblank.com',
+		href: 'https://web.archive.org/web/20240810201521/https://originblank.com/',
 	},
 	{
 		name: 'React',

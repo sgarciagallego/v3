@@ -78,7 +78,7 @@ export default function WorkPage() {
 					<List axis="vertical" type="ul">
 						<li>
 							In 2023, me and my partner began silent work on{' '}
-							<Hyperlink href="https://originblank.com">
+							<Hyperlink href="https://web.archive.org/web/20240810201521/https://originblank.com/">
 								Origin Blank
 							</Hyperlink>
 							, finalising the registration and version one of the
