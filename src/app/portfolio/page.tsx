@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import Posts from '@/components/molecules/posts';
 import { siteConfig } from '@/lib/constant';
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function PortfolioPage() {
 			<header>
 				<h1>Portfolio</h1>
 			</header>
-			<main></main>
+			<Posts collection="portfolio" />
 		</>
 	);
 }

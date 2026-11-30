@@ -1,4 +1,4 @@
-import { getPosts } from '@/app/db/blog';
+import { getCaseStudies, getPosts } from '@/app/db/blog';
 import Hyperlink from '@/components/atoms/link';
 import List from '@/components/atoms/list';
 import cn from '@/utils/cn';
@@ -52,8 +52,48 @@ const index = [
 	'[&_ol_a:active>h2]:no-underline',
 ].join(' ');
 
-export default function Posts({ trim }: { trim?: boolean }) {
-	const posts = getPosts();
+function getItems(collection: 'writing' | 'portfolio') {
+	if (collection === 'portfolio') {
+		return getCaseStudies().map(({ slug, metadata, content }) => ({
+			slug,
+			title: metadata.title,
+			date: metadata.started,
+			detail: (
+				<>
+					<span>{counter(content)}</span>
+					{' · '}
+					<time dateTime={metadata.started}>
+						{new Date(metadata.started).getFullYear()}
+					</time>
+				</>
+			),
+		}));
+	}
+
+	return getPosts().map(({ slug, metadata, content }) => ({
+		slug,
+		title: metadata.title,
+		date: metadata.publishDate,
+		detail: (
+			<>
+				<span>{counter(content)}</span>
+				{' · '}
+				<time dateTime={metadata.publishDate}>
+					{formatDate(metadata.publishDate)}
+				</time>
+			</>
+		),
+	}));
+}
+
+export default function Posts({
+	trim,
+	collection = 'writing',
+}: {
+	trim?: boolean;
+	collection?: 'writing' | 'portfolio';
+}) {
+	const posts = getItems(collection);
 	const Element = trim ? 'div' : 'main';
 
 	return (
@@ -62,27 +102,21 @@ export default function Posts({ trim }: { trim?: boolean }) {
 				{posts
 					.sort(
 						(a, b) =>
-							new Date(b.metadata.publishDate).getTime() -
-							new Date(a.metadata.publishDate).getTime()
+							new Date(b.date).getTime() -
+							new Date(a.date).getTime()
 					)
 					.slice(0, trim ? 4 : undefined)
 					.map(post => (
 						<li key={post.slug}>
-							<Hyperlink href={`/writing/${post.slug}`}>
-								<h2>{post.metadata.title}</h2>
-								<p>
-									<span>{counter(post.content)}</span>
-									{' · '}
-									<time dateTime={post.metadata.publishDate}>
-										{formatDate(post.metadata.publishDate)}
-									</time>
-								</p>
+							<Hyperlink href={`/${collection}/${post.slug}`}>
+								<h2>{post.title}</h2>
+								<p>{post.detail}</p>
 							</Hyperlink>
 						</li>
 					))}
 			</List>
 			{trim && posts.length >= 4 && (
-				<Hyperlink href="/writing">View all</Hyperlink>
+				<Hyperlink href={`/${collection}`}>View all</Hyperlink>
 			)}
 		</Element>
 	);

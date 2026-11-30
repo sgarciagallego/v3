@@ -35,3 +35,7 @@ next-env.d.ts
 # lefthook
 lefthook-local.yml
 .lefthook-local/
+
+# private case studies (never commit to this public repo)
+/content/portfolio/*
+!/content/portfolio/_placeholder.mdx
