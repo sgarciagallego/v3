@@ -21,9 +21,11 @@ export default function ColophonPage() {
 			<main>
 				<ul>
 					<li>
-						Typeset in Bricolage Grotesque, Wotfard and Geist Mono.
+						Typeset in Bricolage Grotesque, Wotfard and Maple Mono.
 					</li>
-					<li>Built with TypeScript using Next.js.</li>
+					<li>
+						Built with TypeScript, Next.js, Tailwind CSS and MDX.
+					</li>
 					<li>
 						Designed on Figma. Inspired by{' '}
 						<Hyperlink href="https://leerob.io">
@@ -32,6 +34,20 @@ export default function ColophonPage() {
 						and{' '}
 						<Hyperlink href="https://www.alexchantastic.com">
 							Alex Chan
+						</Hyperlink>
+						.
+					</li>
+					<li>
+						Full-width name thanks to Roman Komarov’s{' '}
+						<Hyperlink href="https://kizu.dev/fit-to-width/">
+							fit-to-width text
+						</Hyperlink>{' '}
+						technique.
+					</li>
+					<li>
+						Text trimming thanks to Jason Bradberry’s{' '}
+						<Hyperlink href="https://piccalil.li/blog/why-im-excited-about-text-box-trim-as-a-designer/">
+							article on text-box-trim
 						</Hyperlink>
 						.
 					</li>

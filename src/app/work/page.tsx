@@ -40,15 +40,29 @@ export default function WorkPage() {
 						<small>Web Developer</small>
 					</p>
 					<p>
-						Major Digital, a web agency, strives to make things
-						better than they were before, everyday.
+						Major Digital, a website and brand agency, simplifies
+						the complex so businesses can thrive.
 					</p>
 					<List axis="vertical" type="ul">
 						<li>
-							I work with multidisciplinary teams to build a
-							better web for everyone.
+							At the end of 2024, I joined as a Web Developer,
+							building headless websites with Next.js, React and
+							Storyblok.
+						</li>
+						<li>
+							In 2025, I started leading projects and created
+							internal tooling that improves both the tools we use
+							and our own processes.
+						</li>
+						<li>
+							In 2026, I carried on leading projects, with a focus
+							on accessibility and design systems.
 						</li>
 					</List>
+					<p>
+						Across all of it, I work with multidisciplinary teams to
+						build a better web for everyone.
+					</p>
 				</section>
 				<hr />
 				<section>

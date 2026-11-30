@@ -11,7 +11,7 @@ import { siteConfig, work } from '@/lib/constant';
 export const metadata: Metadata = {
 	title: siteConfig.title,
 	description:
-		'I’m Sergio, a design engineer based out of Bexhill-on-sea, East Sussex, and I love working with web technologies to bridge the human-computer divide.',
+		'I’m Sergio, a web developer based out of Bexhill-on-Sea, East Sussex, and I love working with web technologies to bridge the human-computer divide.',
 	alternates: {
 		canonical: siteConfig.url,
 	},
@@ -22,7 +22,7 @@ export default function HomePage() {
 		<Spacer>
 			<section>
 				<p>
-					I’m a {work.currentRole} based out of Bexhill-on-sea, East
+					I’m a {work.currentRole} based out of Bexhill-on-Sea, East
 					Sussex, and currently work at{' '}
 					<Hyperlink href={work.currentCompanyHref}>
 						{work.currentCompany}
