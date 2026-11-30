@@ -10,6 +10,9 @@ const properties = [
 	'[&_ol]:list-none',
 	'[&_ol_a]:no-underline',
 	'[&_h2]:mb-0',
+	'trimmed:[&_h2]:py-[calc((1lh-1cap)/2)]',
+	'trimmed:[&_h2]:-mt-[calc((1lh-1cap)/2)]',
+	'trimmed:[&_h2]:mb-[calc(var(--spacing-x5)-(1lh-1cap)/2)]',
 	'[&_h2]:w-fit',
 	'[&_h2]:font-sans',
 	'[&_h2]:text-base',
@@ -33,6 +36,7 @@ const deck = [
 	'[&_ol_a]:bg-layer',
 	'[&_ol_a]:px-[calc(var(--spacing-layer)*2)]',
 	'[&_ol_a]:py-layer',
+	'trimmed:[&_ol_a]:py-[calc(var(--spacing-layer)*3)]',
 	'[&_ol_a:focus-visible]:border-tone-100',
 	'[&_ol_a:focus-visible]:bg-layer-hover',
 	'[&_ol_a:active]:border-tone-100',
@@ -42,6 +46,7 @@ const deck = [
 
 const index = [
 	'[&_li:not(:last-child)]:mb-x5!',
+	'trimmed:[&_li:not(:last-child)]:mb-x6!',
 	'[&_ol_a:hover>h2]:bg-background-hover',
 	'[&_ol_a:focus-visible]:outline-none',
 	'[&_ol_a:focus-visible>h2]:bg-tone-100',

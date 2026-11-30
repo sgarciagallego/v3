@@ -5,3 +5,9 @@
 @import './base/typography.css';
 @import './base/animation.css';
 @import './base/utilities.css';
+
+@custom-variant trimmed {
+	@supports (text-box: cap alphabetic) {
+		@slot;
+	}
+}

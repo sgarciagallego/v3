@@ -236,4 +236,21 @@
 		margin-left: auto;
 		border: var(--spacing-x1) solid var(--color-border);
 	}
+
+	@supports (text-box: cap alphabetic) {
+		:is(h1, h2, h3, h4, p, ul, ol, blockquote, dt, dd):not(
+				.name,
+				.slogan,
+				:has(img)
+			) {
+			text-box: cap alphabetic;
+		}
+
+		h1,
+		h2,
+		h3,
+		h4 {
+			margin-bottom: 0.75em;
+		}
+	}
 }

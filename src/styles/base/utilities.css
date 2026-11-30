@@ -123,6 +123,11 @@
 		width: calc(100% + 1em);
 		height: 100%;
 		visibility: visible;
+
+		@supports (text-box: cap alphabetic) {
+			top: calc((1cap - 1lh) / 2);
+			height: calc(100% + 1lh - 1cap);
+		}
 	}
 
 	& > a::after {
