@@ -8,9 +8,9 @@
 	"scripts": {
 		"prepare": "lefthook install",
 		"dev": "next dev",
-		"build": "next build",
+		"build": "node scripts/fetch-portfolio.mjs && next build",
 		"start": "next start",
-		"preview": "next build && next start",
+		"preview": "pnpm build && next start",
 		"check": "biome check",
 		"fix": "biome check --write",
 		"typecheck": "tsc --noEmit"
