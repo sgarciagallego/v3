@@ -5,23 +5,23 @@ const carousel: { src: string; alt: string }[] = [
 	},
 	{
 		src: '/carousel/02.jpeg',
-		alt: 'Sergio standing by a pier in Lefkada, Greece',
+		alt: 'Sergio with his bike on the Dragon Slayer podium after the Dragon Ride',
 	},
 	{
 		src: '/carousel/03.jpeg',
-		alt: 'Sergio co-working with his partner in Bucharest, Romania',
+		alt: 'A mountain valley seen from a rocky trail',
 	},
 	{
 		src: '/carousel/04.jpeg',
-		alt: 'Sergio’s gaming setup',
+		alt: 'A professional cycling peloton riding through a town',
 	},
 	{
 		src: '/carousel/05.jpeg',
-		alt: 'Sergio sitting with his kitten (at the time) in his old flat',
+		alt: 'A ladybird on a baby’s hand, held in an adult’s hand on a picnic blanket',
 	},
 	{
 		src: '/carousel/06.jpeg',
-		alt: 'Sergio with his partner at the Skogafoss waterfall, Iceland',
+		alt: 'Walking hand in hand with a toddler along the shore in the morning sun',
 	},
 ];
 
