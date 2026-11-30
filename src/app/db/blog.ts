@@ -55,5 +55,5 @@ function getMDXData(dir: string) {
 }
 
 export function getPosts() {
-	return getMDXData(path.join(process.cwd(), 'content'));
+	return getMDXData(path.join(process.cwd(), 'content', 'writing'));
 }

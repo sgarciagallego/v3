@@ -63,7 +63,9 @@ export default async function PostPage(props: {
 		notFound();
 	}
 
-	const { default: Post } = await import(`@content/${params.slug}.mdx`);
+	const { default: Post } = await import(
+		`@content/writing/${params.slug}.mdx`
+	);
 
 	return (
 		<>
