@@ -15,7 +15,16 @@ export default function Name() {
 	const headlineText = getHeadlineText(viewportWidth);
 
 	if (viewportWidth === undefined) {
-		return <h1 className="name text-background">Sergio</h1>;
+		return (
+			<h1 className="name text-background">
+				<span className="name-space">
+					<span className="name-text">Sergio</span>
+				</span>
+				<span className="name-measure" aria-hidden="true">
+					Sergio
+				</span>
+			</h1>
+		);
 	}
 
 	const letters = headlineText.replace(/\s+/g, '').length;
@@ -32,29 +41,41 @@ export default function Name() {
 
 	return (
 		<h1 className="name">
-			{headlineText.split('').map((char, index) => {
-				const delay =
-					char !== ' '
-						? quadraticCurve(
-								index -
-									(headlineText.slice(0, index).split(' ')
-										.length -
-										1),
-								letters
-							)
-						: '0';
+			<span className="name-space">
+				<span className="name-text">
+					{headlineText.split('').map((char, index) => {
+						const delay =
+							char !== ' '
+								? quadraticCurve(
+										index -
+											(headlineText
+												.slice(0, index)
+												.split(' ').length -
+												1),
+										letters
+									)
+								: '0';
 
-				return (
-					<span
-						key={index}
-						style={
-							{ '--delay': `${delay}s` } as React.CSSProperties
-						}
-					>
-						{char}
-					</span>
-				);
-			})}
+						return (
+							<span
+								key={index}
+								style={
+									{
+										'--delay': `${delay}s`,
+									} as React.CSSProperties
+								}
+							>
+								{char}
+							</span>
+						);
+					})}
+				</span>
+			</span>
+			<span className="name-measure" aria-hidden="true">
+				{headlineText.split('').map((char, index) => (
+					<span key={index}>{char}</span>
+				))}
+			</span>
 		</h1>
 	);
 }

@@ -43,28 +43,72 @@
 	}
 }
 
+@property --captured-length {
+	syntax: '<length>';
+	initial-value: 0px;
+	inherits: true;
+}
+
 @utility name {
 	margin-bottom: 0;
-	display: revert;
+	display: flex;
+	container-type: inline-size;
+	--captured-length: initial;
+	--support-sentinel: var(--captured-length, 9999px);
 	animation-name: rise;
 	animation-duration: 1s;
-	perspective: 500px;
 	animation-timing-function: cubic-bezier(0.5, 0.25, 0.1, 0.995);
 	animation-delay: calc(1s + 1.25s + 0.2s);
 	animation-fill-mode: both;
-	white-space: pre;
 
-	@media (max-width: 479px) {
-		font-size: clamp(3.5rem, 33.4375cqi, 7rem);
-	}
-	@media (min-width: 480px) and (max-width: 767px) {
-		font-size: clamp(3rem, 16.1875cqi, 6rem);
-	}
-	@media (min-width: 768px) {
-		font-size: clamp(4rem, 10.1875cqi, 8rem);
+	& .name-measure {
+		visibility: hidden;
+		white-space: pre;
 	}
 
-	& > span {
+	& :where(.name-measure) > span {
+		display: inline-block;
+	}
+
+	& .name-space {
+		flex-grow: 1;
+		container-type: inline-size;
+		--captured-length: 100cqi;
+		--available-space: var(--captured-length);
+	}
+
+	& .name-text {
+		--support-sentinel: inherit;
+		--captured-length: 100cqi;
+		--ratio: tan(
+			atan2(
+				var(--available-space),
+				var(--available-space) -
+				var(--captured-length)
+			)
+		);
+		--font-size: clamp(
+			1em,
+			1em *
+			var(--ratio),
+			var(--max-font-size, infinity * 1px) -
+			var(--support-sentinel)
+		);
+		display: block;
+		inline-size: var(--available-space);
+		font-size: var(--font-size);
+		margin-block-end: calc((1lh - 1cap) / 2);
+		letter-spacing: -0.0375em;
+		perspective: 500px;
+		white-space: pre-wrap;
+		text-box: cap alphabetic;
+
+		@container (inline-size > 0) {
+			white-space: pre;
+		}
+	}
+
+	& :where(.name-text) > span {
 		display: inline-block;
 		animation-name: curtain, bubble;
 		animation-duration: 1s, 1.25s;
