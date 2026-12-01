@@ -6,15 +6,12 @@ import { getServerSession } from 'next-auth';
 
 import Prompt from '@/components/atoms/prompt';
 import { authOptions } from '@/lib/auth';
-import { siteConfig } from '@/lib/constant';
 
 export const metadata: Metadata = {
 	title: 'Login',
 	description:
 		'Well well well. It looks like you’ve bumped into a protected page. Enter the password or else...',
-	alternates: {
-		canonical: `${siteConfig.url}/login`,
-	},
+	robots: { index: false, follow: false },
 };
 
 export default async function LoginPage() {

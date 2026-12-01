@@ -31,11 +31,14 @@ export async function generateMetadata(props: {
 	} = post.metadata;
 	const ogImage = opengraph_image
 		? `${siteConfig.url}${opengraph_image}`
-		: `${siteConfig.url}/api/og?title=${title}`;
+		: `${siteConfig.url}/api/og?title=${encodeURIComponent(title)}`;
 
 	return {
 		title,
 		description,
+		alternates: {
+			canonical: `${siteConfig.url}/writing/${post.slug}`,
+		},
 		openGraph: {
 			title,
 			description,

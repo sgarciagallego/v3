@@ -1,7 +1,7 @@
 export const siteConfig = {
 	url:
 		process.env.NODE_ENV === 'production'
-			? 'https://novicist.com'
+			? 'https://www.novicist.com'
 			: 'http://localhost:3000',
 	title: 'Sergio Garcia Gallego',
 	description:
