@@ -18,7 +18,10 @@ export const generateMetadata = (): Metadata => ({
 	},
 	robots: { index: true, follow: true },
 	icons: {
-		icon: '/favicon/favicon.ico',
+		icon: [
+			{ url: '/favicon/favicon.ico', sizes: '48x48' },
+			{ url: '/favicon/favicon.svg', type: 'image/svg+xml' },
+		],
 		shortcut: '/favicon/favicon-16x16.png',
 		apple: '/favicon/apple-touch-icon.png',
 	},

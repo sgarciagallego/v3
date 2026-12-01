@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import Mark from '@/components/atoms/mark';
 import cn from '@/utils/cn';
 
 const states =
@@ -14,9 +15,9 @@ export default function Breadcrumb({ path }: { path: string }) {
 			<Link
 				href="/"
 				aria-label="Home"
-				className={cn('group p-x3 text-h2', states)}
+				className={cn('p-x3 text-h2', states)}
 			>
-				<span className="block size-[1cap] bg-tone-100 group-focus-visible:bg-tone-0 group-active:bg-tone-0" />
+				<Mark className="block size-[1cap]" />
 			</Link>
 			<p className="mb-0 flex items-center gap-x4 text-h3 before:font-light before:text-tone-50 before:content-['/']">
 				<Link
