@@ -143,13 +143,13 @@ export default function WorkPage() {
 						<small>Frontend Developer</small>
 					</p>
 					<p>
-						Vasave ia a startup SaaS company specialising in B2B
+						Vasave is a startup SaaS company specialising in B2B
 						cloud, cyber security and infra solutions for SMEs.
 						During my time at Vasave, I explored digital marketing
 						and design, but eventually chose web development,
-						providing me with resources and commerical experiences
-						in HTML5, CSS3 and JavaScript ES6+. I also gained my
-						first production experience using React.
+						providing me with resources and commercial experience in
+						HTML5, CSS3 and JavaScript ES6+. I also gained my first
+						production experience using React.
 					</p>
 				</section>
 			</main>
