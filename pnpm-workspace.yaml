@@ -1,2 +1,4 @@
 allowBuilds:
   lefthook: true
+overrides:
+  source-map-js: '>=1.2.2'

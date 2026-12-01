@@ -18,15 +18,15 @@
 	"dependencies": {
 		"@mdx-js/loader": "^3.1.1",
 		"@mdx-js/react": "^3.1.1",
-		"@next/mdx": "16.3.5",
+		"@next/mdx": "16.4.6",
 		"@vercel/analytics": "^2.0.1",
 		"@vercel/speed-insights": "^2.0.0",
-		"next": "16.3.5",
+		"next": "16.4.6",
 		"next-auth": "^4.24.15",
 		"react": "^19.3.0",
 		"react-dom": "^19.3.0",
 		"remark-frontmatter": "^5.0.0",
-		"sharp": "^0.35.4",
+		"sharp": "^0.35.6",
 		"sugar-high": "^2.4.1"
 	},
 	"devDependencies": {
