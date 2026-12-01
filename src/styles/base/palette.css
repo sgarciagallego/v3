@@ -36,17 +36,17 @@
 }
 
 :root {
-	--sh-line-number: #747474;
-	--sh-background: #1e1e1e;
-	--sh-class: #8fc7ff;
-	--sh-identifier: #dfd6cf;
-	--sh-sign: #b8d7f9;
-	--sh-property: #eecfa0;
-	--sh-entity: #edabaa;
-	--sh-jsxliterals: #cbd5e1;
-	--sh-string: #a4dfae;
-	--sh-keyword: #e3cbeb;
-	--sh-comment: #999999;
+	--sh-line-number: #6b6b6b;
+	--sh-background: #ededed;
+	--sh-class: #995c1b;
+	--sh-identifier: #84660b;
+	--sh-sign: #487175;
+	--sh-property: #6f6c3a;
+	--sh-entity: #b64545;
+	--sh-jsxliterals: #475569;
+	--sh-string: #3b7811;
+	--sh-keyword: #726293;
+	--sh-comment: #6b6b6b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -63,6 +63,18 @@
 		--color-tone-80: #e0e0e0;
 		--color-tone-90: #fafafa;
 		--color-tone-100: #ffffff;
+
+		--sh-line-number: #999999b3;
+		--sh-background: #1e1e1f;
+		--sh-class: #f0c0a8;
+		--sh-identifier: #eecfa0;
+		--sh-sign: #b8d7f9;
+		--sh-property: #ded6cf;
+		--sh-entity: #edabab;
+		--sh-jsxliterals: #cbd5e1;
+		--sh-string: #a4dfae;
+		--sh-keyword: #d2ccff;
+		--sh-comment: #999999;
 
 		--color-background: var(--color-tone-0);
 		--color-background-hover: var(--color-tone-10);
