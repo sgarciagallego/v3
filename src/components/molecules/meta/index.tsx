@@ -12,14 +12,14 @@ export default function Meta({
 	return (
 		<article className="my-x6 flex h-x7 w-fit items-center gap-x5 [&>img]:h-full [&>img]:w-auto">
 			<Img src="/avatar.jpeg" alt="Sergio’s avatar" />
-			<div className="font-mono">
+			<div>
 				<p
 					rel="author"
 					className="mb-0 trimmed:mb-x5 font-medium text-tone-100"
 				>
 					Sergio Garcia Gallego
 				</p>
-				<p className="text-sm">
+				<p className="font-mono text-sm">
 					<span>{counter(words)}</span>
 					{' · '}
 					<time dateTime={publishDate}>
