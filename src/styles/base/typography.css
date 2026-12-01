@@ -214,6 +214,19 @@
 		line-height: 1.8125;
 	}
 
+	a:is(:hover, :focus-visible, :active) code {
+		--sh-class: currentColor;
+		--sh-identifier: currentColor;
+		--sh-sign: currentColor;
+		--sh-property: currentColor;
+		--sh-entity: currentColor;
+		--sh-jsxliterals: currentColor;
+		--sh-string: currentColor;
+		--sh-keyword: currentColor;
+		--sh-comment: currentColor;
+		--color-sh-background: transparent;
+	}
+
 	.sh__token--keyword {
 		font-style: italic;
 	}
