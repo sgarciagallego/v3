@@ -143,3 +143,11 @@
 		animation-fill-mode: both;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.name,
+	.name-text > span,
+	.slogan span {
+		animation: none;
+	}
+}

@@ -8,7 +8,11 @@ export default function CodeBlock({ children }: { children: string }) {
 
 	return (
 		<pre className="code-block">
-			<code dangerouslySetInnerHTML={{ __html: html }} />
+			<code
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code must be reachable by keyboard.
+				tabIndex={0}
+				dangerouslySetInnerHTML={{ __html: html }}
+			/>
 		</pre>
 	);
 }
