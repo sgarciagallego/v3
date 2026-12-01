@@ -9,13 +9,17 @@ export async function GET() {
 		title: `${siteConfig.title}’s Writing`,
 		description: siteConfig.description,
 		site_url: `${siteConfig.url}`,
-		feed_url: `${siteConfig.url}/writing`,
+		feed_url: `${siteConfig.url}/rss.xml`,
 		copyright: `${new Date().getFullYear()} — ${siteConfig.title}`,
 		language: 'en-GB',
 		pubDate: new Date(),
 	});
 
-	const posts = await getPosts();
+	const posts = (await getPosts()).sort(
+		(a, b) =>
+			new Date(b.metadata.publishDate).getTime() -
+			new Date(a.metadata.publishDate).getTime()
+	);
 
 	posts.forEach(post => {
 		feed.item({
