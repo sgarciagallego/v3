@@ -9,6 +9,26 @@ const nextConfig: NextConfig = {
 	images: {
 		qualities: [100],
 	},
+	headers: async () => [
+		{
+			source: '/:path*',
+			headers: [
+				{ key: 'X-Content-Type-Options', value: 'nosniff' },
+				{
+					key: 'Referrer-Policy',
+					value: 'strict-origin-when-cross-origin',
+				},
+				{
+					key: 'Permissions-Policy',
+					value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+				},
+				{
+					key: 'Content-Security-Policy',
+					value: "frame-ancestors 'none'",
+				},
+			],
+		},
+	],
 };
 
 const withMDX = createMDX({
