@@ -5,10 +5,12 @@ import { usePathname } from 'next/navigation';
 import Name from '@/components/atoms/name';
 import SkipLink from '@/components/atoms/skiplink';
 import Slogan from '@/components/atoms/slogan';
+import Breadcrumb from '@/components/molecules/breadcrumb';
 import Navigation from '@/components/molecules/navigation';
 
 export default function Header() {
 	const path = usePathname();
+	const nested = path.split('/').filter(Boolean).length > 1;
 
 	return path === '/' ? (
 		<>
@@ -22,7 +24,7 @@ export default function Header() {
 	) : (
 		<>
 			<SkipLink />
-			<Navigation />
+			{nested ? <Breadcrumb path={path} /> : <Navigation />}
 		</>
 	);
 }
