@@ -54,7 +54,7 @@ Fill in `.env.local` before starting. See [Environment](#environment).
 | `PORTFOLIO_TOKEN` | Production | Read-only GitHub token for the private case studies repo |
 | `PORTFOLIO_REPO` | No | Defaults to `sgarciagallego/portfolio-content` |
 
-Without `NEXTAUTH_PASSWORD`, `/portfolio` can't be unlocked at all. The credentials provider fails closed instead of granting access.
+Without `NEXTAUTH_PASSWORD`, nobody can unlock `/portfolio`, because the credentials provider rejects every attempt.
 
 ## Structure
 
@@ -80,7 +80,7 @@ The case studies are private, so they live in a separate repository. `scripts/fe
 
 ### Styling
 
-There's no `tailwind.config`. Tailwind 4 is configured in CSS, and the design tokens live in `@theme` blocks under `src/styles/base/`:
+Tailwind 4 is configured in CSS, with the design tokens in `@theme` blocks under `src/styles/base/`:
 
 - `palette.css`: the tone ramp, semantic colours and syntax highlighting colours, with a `prefers-color-scheme: dark` override
 - `spacing.css`: the spacing scale, radii and breakpoints
@@ -121,6 +121,4 @@ chore(deps): bump next to 16.4.6
 
 ## Licence
 
-[MIT](./LICENSE), so the code is yours to reuse.
-
-The writing in `content/` and the photos in `public/carousel` aren't. Please don't republish those.
+The code is [MIT](./LICENSE) licensed, so you're welcome to reuse it. The writing in `content/` and the photos in `public/carousel` aren't covered, so please don't republish them.
