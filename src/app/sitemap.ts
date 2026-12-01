@@ -5,17 +5,12 @@ import { siteConfig } from '@/lib/constant';
 import { getPosts } from './db/blog';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	const routes = [
-		'',
-		'/work',
-		'/portfolio',
-		'/writing',
-		'/colophon',
-		'/uses',
-	].map(route => ({
-		url: `${siteConfig.url}${route}`,
-		lastModified: new Date().toISOString().split('T')[0],
-	}));
+	const routes = ['', '/work', '/portfolio', '/writing', '/colophon'].map(
+		route => ({
+			url: `${siteConfig.url}${route}`,
+			lastModified: new Date().toISOString().split('T')[0],
+		})
+	);
 
 	const posts = await getPosts();
 
