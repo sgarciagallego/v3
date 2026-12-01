@@ -16,7 +16,7 @@ The version I shipped did both by cleaning the rich text before rendering it. At
 
 ## What the docs cover
 
-The [`@storyblok/react` docs](https://www.storyblok.com/docs/packages/storyblok-react) (now on v8) say the `StoryblokRichText` component "works in both Server Components and Client Components". v7, which we used in July, had a separate `useStoryblokServerRichText` hook under `@storyblok/react/rsc`, but both use the same renderer underneath.
+The [`@storyblok/react` docs](https://www.storyblok.com/docs/packages/storyblok-react) (now on v8) say the `StoryblokRichText` component works in both Server and Client Components. v7, which we used in July, had a separate `useStoryblokServerRichText` hook under `@storyblok/react/rsc`, but both use the same renderer underneath.
 
 To change how part of the rich text renders, you pass a `components` map. Each key is either a node (a block, like a paragraph or heading) or a mark (formatting on a bit of text, like bold or a link), and each value is your own React component. v8 also has a `data` prop, which passes your own data to all of those components as `context.data`.
 
@@ -24,7 +24,7 @@ What none of the pages I read explain is what the default renderer does with an 
 
 ## Editor formatting becomes inline styles
 
-Storyblok's rich text editor is built on Tiptap, so alignment works like Tiptap's [TextAlign extension](https://tiptap.dev/docs/editor/extensions/functionality/textalign): it "adds a text align attribute" to paragraphs and headings. Text colour and highlights are saved as `textStyle` and `highlight` marks.
+Storyblok's rich text editor is built on Tiptap, so alignment works like Tiptap's [TextAlign extension](https://tiptap.dev/docs/editor/extensions/functionality/textalign): it adds a text align attribute to paragraphs and headings. Text colour and highlights are saved as `textStyle` and `highlight` marks.
 
 To see what comes out the other end, I rendered each one through the default renderer with `react-dom/server`:
 
@@ -36,9 +36,9 @@ To see what comes out the other end, I rendered each one through the default ren
 
 None of these crash, because `@storyblok/richtext` turns them into a proper React style object. The catch is that an inline style (CSS written straight onto the element) beats your stylesheet. Say an editor sets some text to `#000000` on a light background. Switch to dark mode, and that text is now black on black. Alignment is the same: a centred paragraph ignores whatever alignment its parent component expects.
 
-There's a second catch if your site has a strict Content Security Policy (CSP), a header that tells the browser which styles and scripts it's allowed to use. MDN's [`style-src` page](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src) says "inline style attributes are also blocked" unless you allow `'unsafe-inline'`, a nonce or a hash, and [`style-src-attr`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src-attr) covers "inline styles applied to individual DOM elements". I checked this in the demo for this post: with `style-src 'self'`, the centred heading shows up left-aligned, and the browser logs a CSP violation for every styled element.
+There's a second catch if your site has a strict Content Security Policy (CSP), a header that tells the browser which styles and scripts it's allowed to use. MDN's [`style-src` page](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src) says inline style attributes are blocked too, unless you allow `'unsafe-inline'`, a nonce or a hash, and [`style-src-attr`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src-attr) covers inline styles on individual elements. I checked this in the demo for this post: with `style-src 'self'`, the centred heading shows up left-aligned, and the browser logs a CSP violation for every styled element.
 
-The one I'd keep is the `styled` mark. It renders a class name instead of a style, so your CSS decides what "brand" looks like in each theme.
+The one I'd keep is the `styled` mark. It renders a class name instead of a style, so your CSS decides what the `brand` class looks like in each theme.
 
 ## The attribute that takes the page down
 
@@ -57,7 +57,7 @@ if (typeof value === 'object' && value !== null) {
 rest[attrName] = value;
 ```
 
-In other words, if the renderer doesn't recognise an attribute, it puts it straight onto the HTML element. That's fine for most attributes, but not for `style`. React's [`style` prop](https://react.dev/reference/react-dom/components/common) has to be "an object with CSS styles", so a CSS string breaks it. Links have the same problem, because the keys in a link's `custom` object are copied onto the `<a>` as strings. So a link with `custom: { style: 'font-weight: bold' }` gives you this on the server:
+In other words, if the renderer doesn't recognise an attribute, it puts it straight onto the HTML element. That's fine for most attributes, but not for `style`. React's [`style` prop](https://react.dev/reference/react-dom/components/common) has to be an object of CSS styles, so a CSS string breaks it. Links have the same problem, because the keys in a link's `custom` object are copied onto the `<a>` as strings. So a link with `custom: { style: 'font-weight: bold' }` gives you this on the server:
 
 ```
 Error: The `style` prop expects a mapping from style properties to values, not a string.
