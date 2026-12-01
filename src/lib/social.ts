@@ -1,10 +1,10 @@
 export const social: { name: string; href: string }[] = [
 	{
-		name: 'Github',
+		name: 'GitHub',
 		href: 'https://github.com/sgarciagallego',
 	},
 	{
-		name: 'Linkedin',
+		name: 'LinkedIn',
 		href: 'https://www.linkedin.com/in/sergio-garcia-gallego',
 	},
 	{

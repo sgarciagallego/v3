@@ -26,10 +26,10 @@ export default function UsesPage() {
 				<section>
 					<h2 id="office">Home office</h2>
 					<List axis="vertical" type="ul">
-						<li>14{'"'} Macbook Pro (2021)</li>
+						<li>14{'"'} MacBook Pro (2021)</li>
 						<li>Logitech MX Master 3</li>
 						<li>28{'"'} Philips 288E2UAE</li>
-						<li>Journey ALTI Wireless Chargining Desk Mat</li>
+						<li>Journey ALTI Wireless Charging Desk Mat</li>
 						<li>Custom Grafeio Desk by PastosCo</li>
 						<li>Sihoo Doro C300 Ergonomic Chair</li>
 						<li>Custom Build PC (post coming soon)</li>
@@ -45,8 +45,8 @@ export default function UsesPage() {
 						<li>Visual Studio Code</li>
 						<li>Theme: Monokai Pro</li>
 						<li>Type: Dank Mono, SF Mono, or Cartograph CF</li>
-						<li>Terminal: MacOS w/ Oh My Zsh</li>
-						<li>Helpers: Github Copilot and ChatGPT</li>
+						<li>Terminal: macOS w/ Oh My Zsh</li>
+						<li>Helpers: GitHub Copilot and ChatGPT</li>
 					</List>
 				</section>
 				<section>
@@ -84,7 +84,7 @@ export default function UsesPage() {
 						<li>Josh W Comeau</li>
 						<li>Kent C. Dodds</li>
 						<li>Alex Chan</li>
-						<li>Lee Rob</li>
+						<li>Lee Robinson</li>
 						<li>Jack Cheng</li>
 						<li>The League of Moveable Type</li>
 						<li>TLDR;</li>

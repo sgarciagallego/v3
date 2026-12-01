@@ -90,9 +90,9 @@ export default function WorkPage() {
 								{'conferences'}
 							</Hyperlink>{' '}
 							and landed my first client, all whilst completing
-							version 2 (current) of our rebrand for a cleaner
-							alignment to our foundations and a blog integration
-							for our website.
+							version 2 of our rebrand for a cleaner alignment to
+							our foundations and a blog integration for our
+							website.
 						</li>
 					</List>
 				</section>
