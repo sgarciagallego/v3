@@ -97,16 +97,18 @@ const cleanAttrs = (attrs: Attrs = {}) => {
 	return kept;
 };
 
-export const cleanRichText = (node: RichTextJson): RichTextJson => ({
-	...node,
-	...(node.attrs && { attrs: cleanAttrs(node.attrs) }),
-	...(node.marks && {
-		marks: node.marks
-			.filter(mark => !blockedMarks.has(mark.type))
-			.map(mark => ({ ...mark, attrs: cleanAttrs(mark.attrs) })),
-	}),
-	...(node.content && { content: node.content.map(cleanRichText) }),
-});
+export default function cleanRichText(node: RichText): RichText {
+	return {
+		...node,
+		...(node.attrs && { attrs: cleanAttrs(node.attrs) }),
+		...(node.marks && {
+			marks: node.marks
+				.filter(mark => !blockedMarks.has(mark.type))
+				.map(mark => ({ ...mark, attrs: cleanAttrs(mark.attrs) })),
+		}),
+		...(node.content && { content: node.content.map(cleanRichText) }),
+	};
+}
 ```
 
 Here, `blockedAttrs` and `blockedMarks` hold your design decisions, and anything listed in them gets removed. This version keeps bold, italic, links and `styled` classes, and drops alignment, free colour and highlights. In the client version, I also stripped `styled`, so keep it only if your design system gives editors a set of classes to pick from.
@@ -140,7 +142,7 @@ Because `TypoData` types `context.data`, TypeScript flags it if the wrapper forg
 
 ## Testing it
 
-The demo is a Next.js 16 app on `@storyblok/react` 8.0.0, with Playwright tests that run against a production build. Its rich text includes everything above: an aligned heading and paragraph, a colour, a highlight and a link with a custom `style` attribute. There are five tests, and here are the first two:
+The [demo](https://github.com/sgarciagallego/storyblok-richtext-rsc-demo) is a Next.js 16 app on `@storyblok/react` 8.0.0, with Playwright tests that run against a production build. Its rich text includes everything above: an aligned heading and paragraph, a colour, a highlight and a link with a custom `style` attribute. There are five tests, and here are the first two:
 
 ```ts
 test('rendering the raw document fails the whole page', async ({ request }) => {
@@ -156,6 +158,6 @@ test('the cleaned document renders without inline styles', async ({ page }) => {
 });
 ```
 
-The other three check the inline styles from earlier, that a `style-src 'self'` policy blocks them, and that each instance gets its own heading and paragraph classes. On top of that, a small script renders the same rich text through 7.2.0, 7.5.2 and 8.0.0 and prints either the HTML or the error. That's where the outputs and version comparison in this post come from.
+The other three check the inline styles from earlier, that a `style-src 'self'` policy blocks them, and that each instance gets its own heading and paragraph classes. On top of that, `pnpm compare` renders the same rich text through 7.2.0, 7.5.2 and 8.0.0 and prints either the HTML or the error. That's where the outputs and version comparison in this post come from.
 
 Still on v7? `cleanRichText` works the same with `useStoryblokServerRichText`, since it only touches the JSON. For different sizes per instance, use the props approach from earlier: 7.2.0 has no `data` option, and in 7.5.2 the server hook doesn't pass it through to your components.
