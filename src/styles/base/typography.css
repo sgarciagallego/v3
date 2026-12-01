@@ -1,7 +1,7 @@
 @theme static {
 	--text-*: initial;
 
-	--text-meta: clamp(0.651rem, -0.0245cqi + 0.6584rem, 0.64rem);
+	--text-meta: clamp(0.64rem, -0.0245cqi + 0.6584rem, 0.651rem);
 	--text-sm: clamp(0.7813rem, 0.0417cqi + 0.7687rem, 0.8rem);
 	--text-base: clamp(0.9375rem, 0.1389cqi + 0.8958rem, 1rem);
 	--text-h4: clamp(1.125rem, 0.2778cqi + 1.0417rem, 1.25rem);
