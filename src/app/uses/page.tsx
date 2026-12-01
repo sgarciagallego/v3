@@ -46,7 +46,10 @@ export default function UsesPage() {
 						<li>Theme: Monokai Pro</li>
 						<li>Type: Dank Mono, SF Mono, or Cartograph CF</li>
 						<li>Terminal: macOS w/ Oh My Zsh</li>
-						<li>Helpers: GitHub Copilot and ChatGPT</li>
+						<li>
+							Helpers: Claude Code, Codex, OpenCode (trying the
+							DeepSeek API) and self-hosted models on my home lab
+						</li>
 					</List>
 				</section>
 				<section>
