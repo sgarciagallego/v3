@@ -45,7 +45,7 @@ export default function WorkPage() {
 					</p>
 					<List axis="vertical" type="ul">
 						<li>
-							At the end of 2024, I joined as a Web Developer,
+							In September 2024, I joined as a Web Developer,
 							building headless websites with Next.js, React and
 							Storyblok.
 						</li>
