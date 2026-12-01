@@ -48,7 +48,7 @@ export default function Password() {
 				aria-controls="password"
 				aria-label={visible ? 'Hide password' : 'Show password'}
 				onClick={toggle}
-				className="absolute inset-y-0 right-0 my-auto mr-x3 h-fit w-auto border-transparent bg-transparent px-x4 py-x2 text-sm text-tone-100 hover:border-transparent hover:bg-background-hover focus-visible:border-tone-100 focus-visible:bg-tone-100 focus-visible:text-tone-0 active:bg-tone-100 active:text-tone-0"
+				className="absolute inset-y-x3 right-x3 w-auto rounded-child border-transparent bg-transparent px-x4 text-sm text-tone-100 hover:border-transparent hover:bg-background-hover focus-visible:border-tone-100 focus-visible:bg-tone-100 focus-visible:text-tone-0 active:bg-tone-100 active:text-tone-0"
 			>
 				{visible ? 'Hide' : 'Show'}
 			</button>
