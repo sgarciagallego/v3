@@ -7,10 +7,10 @@ import SkipLink from '@/components/atoms/skiplink';
 import Slogan from '@/components/atoms/slogan';
 import Breadcrumb from '@/components/molecules/breadcrumb';
 import Navigation from '@/components/molecules/navigation';
+import isNested from '@/utils/isNested';
 
 export default function Header() {
 	const path = usePathname();
-	const nested = path.split('/').filter(Boolean).length > 1;
 
 	return path === '/' ? (
 		<>
@@ -24,7 +24,7 @@ export default function Header() {
 	) : (
 		<>
 			<SkipLink />
-			{nested ? <Breadcrumb path={path} /> : <Navigation />}
+			{isNested(path) ? <Breadcrumb path={path} /> : <Navigation />}
 		</>
 	);
 }
