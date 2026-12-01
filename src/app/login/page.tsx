@@ -1,10 +1,10 @@
-// biome-ignore-all lint/correctness/useUniqueElementIds: id pairs with the label htmlFor.
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getServerSession } from 'next-auth';
 
 import Prompt from '@/components/atoms/prompt';
+import Password from '@/components/molecules/password';
 import { authOptions } from '@/lib/auth';
 
 export const metadata: Metadata = {
@@ -48,12 +48,7 @@ export default async function LoginPage() {
 				<Prompt error="Configuration">
 					{'Something’s broken on my end. Try again later!'}
 				</Prompt>
-				<input
-					id="password"
-					name="password"
-					type="password"
-					placeholder="Enter password"
-				/>
+				<Password />
 				<button type="submit">Log in</button>
 			</form>
 		</main>
