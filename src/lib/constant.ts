@@ -10,7 +10,7 @@ export const siteConfig = {
 
 export const work = {
 	currentRole: 'Web Developer',
-	currentCompany: 'Major Digital',
+	currentCompany: 'MAJOR Digital',
 	currentCompanyHref: 'https://majordigital.com',
 	currentCompanyImage: 'major.svg',
 	currentTech: [

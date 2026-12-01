@@ -35,12 +35,12 @@ export default function WorkPage() {
 			<hr />
 			<main>
 				<section>
-					<h2>Major Digital</h2>
+					<h2>MAJOR Digital</h2>
 					<p>
 						<small>Web Developer</small>
 					</p>
 					<p>
-						Major Digital, a website and brand agency, simplifies
+						MAJOR Digital, a website and brand agency, simplifies
 						the complex so businesses can thrive.
 					</p>
 					<List axis="vertical" type="ul">
