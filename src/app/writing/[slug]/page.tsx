@@ -3,9 +3,12 @@ import { notFound } from 'next/navigation';
 
 import { getPosts } from '@/app/db/blog';
 import Headline from '@/components/atoms/headline';
+import JsonLd from '@/components/atoms/jsonld';
 import Subtitle from '@/components/atoms/subtitle';
 import Meta from '@/components/molecules/meta';
 import { siteConfig } from '@/lib/constant';
+import { person } from '@/lib/schema';
+import ogImage from '@/utils/ogImage';
 
 export function generateStaticParams() {
 	return getPosts().map(post => ({ slug: post.slug }));
@@ -29,9 +32,7 @@ export async function generateMetadata(props: {
 		description,
 		opengraph_image,
 	} = post.metadata;
-	const ogImage = opengraph_image
-		? `${siteConfig.url}${opengraph_image}`
-		: `${siteConfig.url}/api/og?title=${encodeURIComponent(title)}`;
+	const image = ogImage(title, opengraph_image);
 
 	return {
 		title,
@@ -45,13 +46,13 @@ export async function generateMetadata(props: {
 			type: 'article',
 			publishedTime,
 			url: `${siteConfig.url}/writing/${post.slug}`,
-			images: [{ url: ogImage }],
+			images: [{ url: image }],
 		},
 		twitter: {
 			card: 'summary_large_image',
 			title,
 			description,
-			images: [ogImage],
+			images: [image],
 		},
 	};
 }
@@ -70,10 +71,28 @@ export default async function PostPage(props: {
 		`@content/writing/${params.slug}.mdx`
 	);
 
+	const { title, description, publishDate, opengraph_image } = post.metadata;
+	const url = `${siteConfig.url}/writing/${post.slug}`;
+
 	return (
 		<>
+			<JsonLd
+				data={{
+					'@context': 'https://schema.org',
+					'@type': 'BlogPosting',
+					headline: title,
+					description,
+					datePublished: publishDate,
+					dateModified: publishDate,
+					url,
+					mainEntityOfPage: url,
+					image: ogImage(title, opengraph_image),
+					inLanguage: 'en-GB',
+					author: person,
+				}}
+			/>
 			<header>
-				<Headline>{post.metadata.title}</Headline>
+				<Headline>{title}</Headline>
 				<Subtitle>{post.metadata.summary}</Subtitle>
 				<Meta
 					words={post.content}

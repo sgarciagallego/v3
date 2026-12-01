@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 
 import Img from '@/components/atoms/image';
+import JsonLd from '@/components/atoms/jsonld';
 import Hyperlink from '@/components/atoms/link';
 import Posts from '@/components/molecules/posts';
 import PhotoGrid from '@/components/templates/grid/photo';
 import Spacer from '@/components/templates/grid/spacer';
 import carousel from '@/lib/carousel';
 import { siteConfig, work } from '@/lib/constant';
+import { person } from '@/lib/schema';
 
 export const metadata: Metadata = {
 	title: siteConfig.title,
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
 	return (
 		<Spacer>
+			<JsonLd data={{ '@context': 'https://schema.org', ...person }} />
 			<section>
 				<p>
 					I’m a {work.currentRole} based out of Cambridgeshire, and
