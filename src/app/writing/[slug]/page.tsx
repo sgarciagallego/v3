@@ -73,6 +73,7 @@ export default async function PostPage(props: {
 
 	const { title, description, publishDate, opengraph_image } = post.metadata;
 	const url = `${siteConfig.url}/writing/${post.slug}`;
+	const published = new Date(publishDate).toISOString();
 
 	return (
 		<>
@@ -82,8 +83,8 @@ export default async function PostPage(props: {
 					'@type': 'BlogPosting',
 					headline: title,
 					description,
-					datePublished: publishDate,
-					dateModified: publishDate,
+					datePublished: published,
+					dateModified: published,
 					url,
 					mainEntityOfPage: url,
 					image: ogImage(title, opengraph_image),
