@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 
 import Footer from '@/components/molecules/footer';
 import Header from '@/components/organisms/header';
+import Session from '@/components/templates/session';
 import { heading, mono, sans } from '@/fonts';
 import { siteConfig } from '@/lib/constant';
 
@@ -53,9 +54,11 @@ export default function RootLayout({
 			className={`${heading.variable} ${mono.variable} ${sans.variable}`}
 		>
 			<body className="app">
-				<Header />
-				<div id="skip-to-content">{children}</div>
-				<Footer />
+				<Session>
+					<Header />
+					<div id="skip-to-content">{children}</div>
+					<Footer />
+				</Session>
 				<SpeedInsights />
 				<Analytics />
 			</body>
