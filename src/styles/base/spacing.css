@@ -27,18 +27,11 @@
 }
 
 @utility app {
-	width: 100%;
+	width: calc(100% - var(--spacing-x7));
+	margin: var(--spacing-x6) auto;
 
-	@media (max-width: 575px) {
-		margin: var(--spacing-x6) auto;
-	}
-	@media (min-width: 320px) {
-		max-width: calc(320px - var(--spacing-x6));
-	}
-	@media (min-width: 480px) {
-		max-width: calc(480px - var(--spacing-x7));
-	}
 	@media (min-width: 576px) {
+		width: 100%;
 		max-width: calc(576px - var(--spacing-x7));
 		margin: var(--spacing-x7) auto;
 	}
