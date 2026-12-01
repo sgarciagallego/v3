@@ -46,8 +46,8 @@ export default function WorkPage() {
 					<List axis="vertical" type="ul">
 						<li>
 							In September 2024, I joined as a Web Developer,
-							building headless websites with Next.js, React and
-							Storyblok.
+							building websites with Next.js on headless CMSs such
+							as Storyblok, Prismic and DatoCMS.
 						</li>
 						<li>
 							In 2025, I started leading projects and created
