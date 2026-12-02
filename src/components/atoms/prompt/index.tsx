@@ -3,9 +3,11 @@
 import { useSearchParams } from 'next/navigation';
 
 export default function Prompt({
+	id,
 	error = 'CredentialsSignin',
 	children,
 }: {
+	id?: string;
 	error?: string;
 	children: React.ReactNode;
 }) {
@@ -16,7 +18,8 @@ export default function Prompt({
 	}
 
 	return (
-		<p role="alert" className="mb-x4! text-sh-keyword text-sm">
+		<p id={id} role="alert" className="mb-x4! text-sh-keyword text-sm">
+			<span className="sr-only">Error: </span>
 			{children}
 		</p>
 	);
