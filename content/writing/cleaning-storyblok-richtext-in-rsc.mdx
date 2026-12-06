@@ -67,13 +67,15 @@ In a Server Component, that error fails the whole render. In the demo, the route
 
 I tested this on the versions that build used in July (`@storyblok/react` 7.2.0 with `@storyblok/richtext` 5.2.0), the versions it runs today (7.5.2 with 5.5.2), and v8.0.0. All three behave the same.
 
-Storyblok's importer won't create this. `htmlToStoryblokRichtext` is the parser you'd use to import content from another CMS, and when I gave it HTML with inline styles, it dropped them and logged a warning:
+Storyblok's own importer can create this. `htmlToStoryblokRichtext` is the parser you'd use to import content from another CMS. Give it a paragraph or a span with an inline style, and it drops the style and logs a warning:
 
 ```
 [StoryblokRichText] - `style` "font-size:20px" on `<span>` can not be transformed to rich text.
 ```
 
-So a raw `style` string has to come from something that writes the JSON itself, like a custom import script or the Management API. I tried the Management API on a real space: it saved a link with `custom: { style: 'font-weight: bold' }` exactly as I sent it, the Content Delivery API served it back, and the page returned a 500. Content rarely arrives that way, but when it does, nothing along the way stops it.
+Give it a link with an inline style, like `<a href="/terms" style="font-weight: bold">`, and it copies the style into the link as `custom: { style: 'font-weight: bold' }` and logs nothing. That's the same link that takes the page down. When I first published this post I'd only tested a span, and wrote that the importer wouldn't create this. That was wrong.
+
+A custom import script or the Management API can write it too. I tried the Management API on a real space: it saved the link exactly as I sent it, the Content Delivery API served it back, and the page returned a 500. Nothing along the way stops it.
 
 ## Cleaning the JSON before it renders
 
@@ -142,7 +144,7 @@ Because `TypoData` types `context.data`, TypeScript flags it if the wrapper forg
 
 ## Testing it
 
-The [demo](https://github.com/sgarciagallego/storyblok-richtext-rsc-demo) is a Next.js 16 app on `@storyblok/react` 8.0.0, with Playwright tests that run against a production build. Its rich text includes everything above: an aligned heading and paragraph, a colour, a highlight and a link with a custom `style` attribute. There are seven tests, and here are the first two:
+The [demo](https://github.com/sgarciagallego/storyblok-richtext-rsc-demo) is a Next.js 16 app on `@storyblok/react` 8.0.0, with Playwright tests that run against a production build. Its rich text includes everything above: an aligned heading and paragraph, a colour, a highlight and a link with a custom `style` attribute. There are nine tests, and here are the first two:
 
 ```ts
 test('rendering the raw document fails the whole page', async ({ request }) => {
@@ -161,6 +163,6 @@ test('the cleaned document renders without inline styles', async ({ page }) => {
 });
 ```
 
-Three more check the inline styles from earlier, that a `style-src 'self'` policy blocks them, and that each instance gets its own heading and paragraph classes. The last two run against a real Storyblok space, using a story that `pnpm seed` writes through the Management API, and they're skipped if no token is set. On top of that, `pnpm compare` renders the same rich text through 7.2.0, 7.5.2 and 8.0.0 and prints either the HTML or the error. That's where the outputs and version comparison in this post come from.
+Three more check the inline styles from earlier, that a `style-src 'self'` policy blocks them, and that each instance gets its own heading and paragraph classes. Two more run a styled link through `htmlToStoryblokRichtext`, check the page fails, and check the cleaned version renders. The last two run against a real Storyblok space, using a story that `pnpm seed` writes through the Management API, and they're skipped if no token is set. On top of that, `pnpm compare` renders the same rich text through 7.2.0, 7.5.2 and 8.0.0 and prints either the HTML or the error. That's where the outputs and version comparison in this post come from.
 
 Still on v7? `cleanRichText` works the same with `useStoryblokServerRichText`, since it only touches the JSON. For different sizes per instance, use the props approach from earlier: 7.2.0 has no `data` option, and in 7.5.2 the server hook doesn't pass it through to your components.
