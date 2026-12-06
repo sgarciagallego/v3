@@ -5,12 +5,12 @@
   publishDate: 2026-12-01
 ---
 
-In July 2026, I rebuilt the component that renders rich text on a client site at MAJOR Digital, a large trade union based in the UK moving over to Next.js and Storyblok. We were moving from the community `storyblok-rich-text-react-renderer` package to the server-side renderer in Storyblok's own React SDK.
+In July 2026, at MAJOR Digital, I rebuilt the component that renders rich text for a client: a large UK trade union whose site was moving to Next.js and Storyblok. We were switching from the community `storyblok-rich-text-react-renderer` package to the server-side renderer in Storyblok's own React SDK.
 
 I had two requirements:
 
 - rich text had to come out through our design system's typography components, at different sizes depending on where it was used
-- whatever formatting editors applied in the CMS couldn't override the design system, which on this website had to work in light and dark mode.
+- whatever formatting editors applied in the CMS couldn't override the design system, which on this website had to work in light and dark mode
 
 The version I shipped did both by cleaning the rich text before rendering it. At the time, I believed the renderer turned alignment and colour into an inline `style` string, which React rejects on the server. When I came back to it for this post, I tested that properly, and it turned out to be half right.
 
@@ -67,13 +67,13 @@ In a Server Component, that error fails the whole render. In the demo, the route
 
 I tested this on the versions that build used in July (`@storyblok/react` 7.2.0 with `@storyblok/richtext` 5.2.0), the versions it runs today (7.5.2 with 5.5.2), and v8.0.0. All three behave the same.
 
-Storyblok's own tools won't normally create this. `htmlToStoryblokRichtext` is the parser you'd use to import content from another CMS, and when I gave it HTML with inline styles, it dropped them and logged a warning:
+Storyblok's importer won't create this. `htmlToStoryblokRichtext` is the parser you'd use to import content from another CMS, and when I gave it HTML with inline styles, it dropped them and logged a warning:
 
 ```
 [StoryblokRichText] - `style` "font-size:20px" on `<span>` can not be transformed to rich text.
 ```
 
-So a raw `style` string has to come from something that writes the JSON itself, like a custom import script or the Management API. That's rare, but when it does happen, the renderer won't stop it.
+So a raw `style` string has to come from something that writes the JSON itself, like a custom import script or the Management API. I tried the Management API on a real space: it saved a link with `custom: { style: 'font-weight: bold' }` exactly as I sent it, the Content Delivery API served it back, and the page returned a 500. Content rarely arrives that way, but when it does, nothing along the way stops it.
 
 ## Cleaning the JSON before it renders
 
@@ -142,7 +142,7 @@ Because `TypoData` types `context.data`, TypeScript flags it if the wrapper forg
 
 ## Testing it
 
-The [demo](https://github.com/sgarciagallego/storyblok-richtext-rsc-demo) is a Next.js 16 app on `@storyblok/react` 8.0.0, with Playwright tests that run against a production build. Its rich text includes everything above: an aligned heading and paragraph, a colour, a highlight and a link with a custom `style` attribute. There are five tests, and here are the first two:
+The [demo](https://github.com/sgarciagallego/storyblok-richtext-rsc-demo) is a Next.js 16 app on `@storyblok/react` 8.0.0, with Playwright tests that run against a production build. Its rich text includes everything above: an aligned heading and paragraph, a colour, a highlight and a link with a custom `style` attribute. There are seven tests, and here are the first two:
 
 ```ts
 test('rendering the raw document fails the whole page', async ({ request }) => {
@@ -155,9 +155,12 @@ test('the cleaned document renders without inline styles', async ({ page }) => {
 	expect(response?.status()).toBe(200);
 	await expect(page.locator('main [style]')).toHaveCount(0);
 	await expect(page.locator('main mark')).toHaveCount(0);
+	await expect(
+		page.getByRole('link', { name: 'full terms' }).first()
+	).toHaveAttribute('href', '/terms');
 });
 ```
 
-The other three check the inline styles from earlier, that a `style-src 'self'` policy blocks them, and that each instance gets its own heading and paragraph classes. On top of that, `pnpm compare` renders the same rich text through 7.2.0, 7.5.2 and 8.0.0 and prints either the HTML or the error. That's where the outputs and version comparison in this post come from.
+Three more check the inline styles from earlier, that a `style-src 'self'` policy blocks them, and that each instance gets its own heading and paragraph classes. The last two run against a real Storyblok space, using a story that `pnpm seed` writes through the Management API, and they're skipped if no token is set. On top of that, `pnpm compare` renders the same rich text through 7.2.0, 7.5.2 and 8.0.0 and prints either the HTML or the error. That's where the outputs and version comparison in this post come from.
 
 Still on v7? `cleanRichText` works the same with `useStoryblokServerRichText`, since it only touches the JSON. For different sizes per instance, use the props approach from earlier: 7.2.0 has no `data` option, and in 7.5.2 the server hook doesn't pass it through to your components.
