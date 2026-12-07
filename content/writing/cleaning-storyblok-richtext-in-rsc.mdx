@@ -67,7 +67,7 @@ In a Server Component, that error fails the whole render. In the demo, the route
 
 I tested this on the versions that build used in July (`@storyblok/react` 7.2.0 with `@storyblok/richtext` 5.2.0), the versions it runs today (7.5.2 with 5.5.2), and v8.0.0. All three behave the same.
 
-Storyblok's own importer can create this. `htmlToStoryblokRichtext` is the parser you'd use to import content from another CMS. Give it a paragraph or a span with an inline style, and it drops the style and logs a warning:
+Storyblok's own importer can create this. `htmlToStoryblokRichtext` is the parser you'd use to import content from another CMS. It turns the inline styles it understands, like alignment and text colour, into the same attributes and marks an editor would create. It drops the rest, like `font-size`, and logs a warning:
 
 ```
 [StoryblokRichText] - `style` "font-size:20px" on `<span>` can not be transformed to rich text.
