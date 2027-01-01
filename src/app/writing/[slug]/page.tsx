@@ -32,7 +32,7 @@ export async function generateMetadata(props: {
 		description,
 		opengraph_image,
 	} = post.metadata;
-	const image = ogImage(title, opengraph_image);
+	const image = ogImage(post.slug, title, opengraph_image);
 
 	return {
 		title,
@@ -46,7 +46,7 @@ export async function generateMetadata(props: {
 			type: 'article',
 			publishedTime,
 			url: `${siteConfig.url}/writing/${post.slug}`,
-			images: [{ url: image }],
+			images: [image],
 		},
 		twitter: {
 			card: 'summary_large_image',
@@ -87,7 +87,7 @@ export default async function PostPage(props: {
 					dateModified: published,
 					url,
 					mainEntityOfPage: url,
-					image: ogImage(title, opengraph_image),
+					image: ogImage(post.slug, title, opengraph_image).url,
 					inLanguage: 'en-GB',
 					author: person,
 				}}

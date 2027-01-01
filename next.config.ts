@@ -24,9 +24,6 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
 	pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
-	outputFileTracingIncludes: {
-		'/api/og': ['./src/fonts/static/og.ttf'],
-	},
 	images: {
 		qualities: [80],
 	},

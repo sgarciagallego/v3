@@ -104,7 +104,7 @@ publishDate: 2024-08-14
 Your post here.
 ```
 
-`opengraph_image` is optional. Without it, a card is generated at `/api/og`.
+`opengraph_image` is optional. Without it, a card is made from the title at build time and served from `/writing/<slug>/opengraph.jpg`.
 
 ## Git hooks
 
