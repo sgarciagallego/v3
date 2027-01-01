@@ -63,3 +63,21 @@ export const sans = localFont({
 	fallback: ['sans-serif'],
 	variable: '--sans',
 });
+
+// Six letters of eight typefaces, for the word "everyone". The weight is which one.
+export const everyone = localFont({
+	src: [
+		{ path: './everyone/didone.woff2', weight: '100' },
+		{ path: './everyone/slab.woff2', weight: '200' },
+		{ path: './everyone/blackletter.woff2', weight: '300' },
+		{ path: './everyone/script.woff2', weight: '400' },
+		{ path: './everyone/pixel.woff2', weight: '500' },
+		{ path: './everyone/typewriter.woff2', weight: '600' },
+		{ path: './everyone/inline.woff2', weight: '700' },
+		{ path: './everyone/outline.woff2', weight: '800' },
+	],
+	display: 'swap',
+	preload: false,
+	adjustFontFallback: false,
+	variable: '--everyone',
+});

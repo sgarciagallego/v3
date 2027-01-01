@@ -1,4 +1,5 @@
 // biome-ignore-all lint/correctness/useUniqueElementIds: the skip link targets this id.
+// biome-ignore-all lint/security/noDangerouslySetInnerHtml: a fixed script of ours.
 import '@/styles/globals.css';
 
 import { Analytics } from '@vercel/analytics/react';
@@ -8,8 +9,9 @@ import type { Metadata } from 'next';
 import Footer from '@/components/molecules/footer';
 import Header from '@/components/organisms/header';
 import Session from '@/components/templates/session';
-import { heading, mono, sans } from '@/fonts';
+import { everyone, heading, mono, sans } from '@/fonts';
 import { siteConfig } from '@/lib/constant';
+import { recall } from '@/lib/entrance';
 
 export const generateMetadata = (): Metadata => ({
 	metadataBase: new URL(siteConfig.url),
@@ -51,9 +53,10 @@ export default function RootLayout({
 			lang="en-GB"
 			suppressHydrationWarning
 			data-scroll-behavior="smooth"
-			className={`${heading.variable} ${mono.variable} ${sans.variable}`}
+			className={`${everyone.variable} ${heading.variable} ${mono.variable} ${sans.variable}`}
 		>
 			<body className="app">
+				<script dangerouslySetInnerHTML={{ __html: recall }} />
 				<Session>
 					<Header />
 					<div id="skip-to-content">{children}</div>

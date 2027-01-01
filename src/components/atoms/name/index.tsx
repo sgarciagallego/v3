@@ -1,74 +1,93 @@
-// biome-ignore-all lint/suspicious/noArrayIndexKey: characters of a fixed string; position is the identity.
-type Size = 'sm' | 'md' | 'lg';
+// biome-ignore-all lint/suspicious/noArrayIndexKey: letters of a fixed string; position is the identity.
+'use client';
 
-const words: { text: string; size: Size }[] = [
-	{ text: 'Sergio', size: 'sm' },
-	{ text: ' Garcia', size: 'md' },
-	{ text: ' Gallego', size: 'lg' },
-];
+import { useEffect, useRef } from 'react';
 
-const sizes: Size[] = ['sm', 'md', 'lg'];
+import light from './light';
 
-const multipliers: Record<Size, number> = { sm: 0.027, md: 0.009, lg: 0.003 };
+const words = ['Sergio', ' Garcia', ' Gallego'];
+const sizes = ['sm', 'md', 'lg'];
 
-const characters = words.flatMap(word =>
-	word.text.split('').map(char => ({ char, size: word.size }))
-);
-
-const lettersIn = (size: Size) =>
-	characters.filter(
-		character =>
-			character.char !== ' ' &&
-			sizes.indexOf(character.size) <= sizes.indexOf(size)
-	).length;
-
-const quadraticCurve = (index: number, size: Size) => {
-	const total = lettersIn(size);
-	const mid = total % 2 === 0 ? total / 2 - 0.5 : Math.floor(total / 2);
-
-	return `${(multipliers[size] * (index - mid) ** 2).toFixed(2)}s`;
+// How wide the heading font has each letter at its heaviest, in ems, with the letter spacing of the name.
+const widths: Record<string, number> = {
+	' ': 0.21,
+	S: 0.664,
+	G: 0.73,
+	a: 0.595,
+	c: 0.57,
+	e: 0.59,
+	g: 0.605,
+	i: 0.285,
+	l: 0.285,
+	o: 0.61,
+	r: 0.445,
 };
+const SPACING = -0.0375;
 
-const delays = (letter: number, size: Size) =>
-	Object.fromEntries(
-		sizes
-			.filter(variant => sizes.indexOf(size) <= sizes.indexOf(variant))
-			.map(variant => [
-				`--delay-${variant}`,
-				quadraticCurve(letter, variant),
-			])
-	) as React.CSSProperties;
+const widthOf = (text: string) =>
+	text.split('').reduce((sum, letter) => sum + widths[letter] + SPACING, 0);
+
+// For each length of the name: how far a letter is from the middle, and how late it lands, on a curve.
+function placeOf(word: number, position: number) {
+	const before =
+		widthOf(
+			words.slice(0, word).join('') + words[word].slice(0, position)
+		) +
+		(widths[words[word][position]] + SPACING) / 2;
+
+	return Object.fromEntries(
+		sizes.slice(word).flatMap((size, index) => {
+			const half = widthOf(words.slice(0, word + index + 1).join('')) / 2;
+			const away = half - before;
+
+			return [
+				[`--middle-${size}`, `${away.toFixed(3)}em`],
+				[`--late-${size}`, ((away / half) ** 2).toFixed(3)],
+			];
+		})
+	);
+}
 
 export default function Name() {
-	let letter = -1;
+	const text = useRef<HTMLSpanElement>(null);
+
+	useEffect(() => (text.current ? light(text.current) : undefined), []);
 
 	return (
 		<h1 className="name">
 			<span className="name-space">
-				<span className="name-text">
-					{characters.map(({ char, size }, index) => {
-						if (char !== ' ') letter++;
-
-						return (
-							<span
-								key={index}
-								className={`name-${size}`}
-								style={
-									char === ' '
-										? undefined
-										: delays(letter, size)
-								}
-							>
-								{char}
-							</span>
-						);
-					})}
+				<span ref={text} className="name-text">
+					{words.map((word, index) => (
+						<span key={word} className={`name-${sizes[index]}`}>
+							{word.split('').map((letter, position) =>
+								letter === ' ' ? (
+									letter
+								) : (
+									<span
+										key={position}
+										className="glyph"
+										data-letter={letter}
+										style={
+											placeOf(
+												index,
+												position
+											) as React.CSSProperties
+										}
+									>
+										{letter}
+									</span>
+								)
+							)}
+						</span>
+					))}
 				</span>
 			</span>
 			<span className="name-measure" aria-hidden="true">
-				{characters.map(({ char, size }, index) => (
-					<span key={index} className={`name-${size}`}>
-						{char}
+				{words.map((word, index) => (
+					<span key={word} className={`name-${sizes[index]}`}>
+						{word.split('').map((letter, position) => (
+							<span key={position}>{letter}</span>
+						))}
 					</span>
 				))}
 			</span>
