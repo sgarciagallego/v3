@@ -39,3 +39,5 @@ lefthook-local.yml
 # private case studies (never commit to this public repo)
 /content/portfolio/*
 !/content/portfolio/_placeholder.mdx
+
+AGENTS.md
