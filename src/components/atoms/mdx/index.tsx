@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types';
 
 import Img from '../image';
 import Hyperlink from '../link';
+import Video from '../video';
 import Code from './code';
 import CodeBlock from './codeblock';
 import createHeading from './heading';
@@ -19,4 +20,5 @@ export const components: MDXComponents = {
 		return <CodeBlock>{String(code?.props?.children ?? '')}</CodeBlock>;
 	},
 	img: Img,
+	Video,
 };

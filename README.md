@@ -71,7 +71,7 @@ content/
   writing/      blog posts as .mdx
   portfolio/    case studies, fetched from a private repo at build time
 scripts/        fetch-portfolio.mjs
-public/         images and favicons
+public/         images, videos and favicons
 ```
 
 ### Case studies
@@ -105,6 +105,12 @@ Your post here.
 ```
 
 `opengraph_image` is optional. Without it, a card is made from the title at build time and served from `/writing/<slug>/opengraph.jpg`.
+
+For moving pictures, use a video in place of a GIF, so that readers can pause it. Put a `.mp4`, a `.webm` and a `.webp` poster with the same name in `public/`, and leave the extension out:
+
+```mdx
+<Video src="/blog/06/board" alt="What happens in the video, in order" />
+```
 
 ## Git hooks
 
