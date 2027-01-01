@@ -6,10 +6,10 @@ import { social } from '@/lib/social';
 import cn from '@/utils/cn';
 
 const properties =
-	'text-tone-100 underline decoration-underline [text-decoration-thickness:var(--spacing-x1)] underline-offset-[var(--spacing-x3)] hover:cursor-pointer hover:bg-background-hover focus-visible:bg-tone-100 focus-visible:text-tone-0 focus-visible:no-underline focus-visible:outline-none active:bg-tone-100 active:text-tone-0 active:no-underline active:outline-none';
+	'text-tone-100 underline decoration-underline [text-decoration-thickness:var(--spacing-x1)] underline-offset-[var(--spacing-x3)] aria-[current=page]:decoration-tone-100 aria-[current=page]:[text-decoration-thickness:calc(var(--spacing-x1)*3)] aria-[current=page]:[text-decoration-skip-ink:none] hover:cursor-pointer hover:bg-background-hover focus-visible:bg-tone-100 focus-visible:text-tone-0 focus-visible:no-underline focus-visible:outline-hidden active:bg-tone-100 active:text-tone-0 active:no-underline active:outline-none';
 
 const label =
-	'mb-x2 inline-flex h-[1.75em] items-center gap-x3 rounded-parent hairline border-border bg-layer p-layer align-middle text-[0.9375em] leading-[normal] text-tone-100 no-underline [&>img]:aspect-square [&>img]:h-full [&>img]:w-auto [&>img]:rounded-child hover:bg-layer-hover focus-visible:border-tone-100 focus-visible:bg-layer-hover focus-visible:outline-none active:border-tone-100 active:bg-layer-hover';
+	'mb-x2 inline-flex h-[1.75em] items-center gap-x3 rounded-parent hairline border-border bg-layer p-layer align-middle text-[0.9375em] leading-[normal] text-tone-100 no-underline [&>img]:aspect-square [&>img]:h-full [&>img]:w-auto [&>img]:rounded-child hover:bg-layer-hover focus-visible:border-tone-100 focus-visible:bg-layer-hover focus-visible:outline-hidden active:border-tone-100 active:bg-layer-hover';
 
 const brand: Record<string, string> = {
 	github: 'bg-brand-github',

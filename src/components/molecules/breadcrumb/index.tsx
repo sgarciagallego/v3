@@ -4,7 +4,7 @@ import Mark from '@/components/atoms/mark';
 import cn from '@/utils/cn';
 
 const states =
-	'outline-none hover:bg-background-hover focus-visible:bg-tone-100 focus-visible:text-tone-0 active:bg-tone-100 active:text-tone-0';
+	'focus-visible:outline-hidden hover:bg-background-hover focus-visible:bg-tone-100 focus-visible:text-tone-0 active:bg-tone-100 active:text-tone-0';
 
 export default function Breadcrumb({ path }: { path: string }) {
 	const segment = path.split('/')[1];
