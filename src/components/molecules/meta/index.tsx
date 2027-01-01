@@ -11,7 +11,7 @@ export default function Meta({
 }) {
 	return (
 		<article className="my-x6 flex h-x7 w-fit items-center gap-x5 [&>img]:h-full [&>img]:w-auto">
-			<Img src="/avatar.jpeg" alt="Sergio’s avatar" />
+			<Img src="/avatar.jpeg" alt="Sergio’s avatar" sizes="64px" />
 			<div>
 				<p
 					rel="author"

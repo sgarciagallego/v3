@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
 		'/api/og': ['./src/fonts/static/og.ttf'],
 	},
 	images: {
-		qualities: [100],
+		qualities: [80],
 	},
 	headers: async () => [
 		{

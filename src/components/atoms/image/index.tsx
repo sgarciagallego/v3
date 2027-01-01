@@ -9,6 +9,7 @@ interface ImgProps extends Omit<ImageProps, 'width' | 'height'> {
 }
 
 const privatePrefix = '/portfolio/media/';
+const column = '(min-width: 768px) 704px, (min-width: 576px) 512px, 100vw';
 
 function resolveImagePath(src: string) {
 	return src.startsWith(privatePrefix)
@@ -25,16 +26,15 @@ function resolveImagePath(src: string) {
 async function getImageMetadata(src: string) {
 	const imagePath = resolveImagePath(src);
 	const sharpImage = sharp(imagePath);
-	const metadata = await sharpImage.metadata();
-	const placeholder = await sharpImage.resize(10).toBuffer();
-	const base64 = placeholder.toString('base64');
-	const blurDataURL = `data:image/png;base64,${base64}`;
+	const { autoOrient } = await sharpImage.metadata();
+	const placeholder = await sharpImage
+		.autoOrient()
+		.resize(10)
+		.webp()
+		.toBuffer();
+	const blurDataURL = `data:image/webp;base64,${placeholder.toString('base64')}`;
 
-	return {
-		width: metadata.width,
-		height: metadata.height,
-		blurDataURL,
-	};
+	return { ...autoOrient, blurDataURL };
 }
 
 export default async function Img(props: ImgProps) {
@@ -44,10 +44,11 @@ export default async function Img(props: ImgProps) {
 
 	return (
 		<Image
+			sizes={column}
 			{...rest}
 			src={src}
 			unoptimized={src.startsWith(privatePrefix)}
-			quality={100}
+			quality={80}
 			alt={alt || ''}
 			placeholder="blur"
 			blurDataURL={blurDataURL}
