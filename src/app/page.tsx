@@ -39,8 +39,14 @@ export default function HomePage() {
 				</p>
 			</section>
 			<PhotoGrid>
-				{carousel.map(image => (
-					<Img key={image.src} src={image.src} alt={image.alt} />
+				{carousel.map((image, index) => (
+					<Img
+						key={image.src}
+						src={image.src}
+						alt={image.alt}
+						sizes="(min-width: 768px) 265px, 100vw"
+						loading={index < 3 ? 'eager' : 'lazy'}
+					/>
 				))}
 			</PhotoGrid>
 			<section>
