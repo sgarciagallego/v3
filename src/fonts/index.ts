@@ -39,19 +39,9 @@ export const mono = localFont({
 export const sans = localFont({
 	src: [
 		{
-			path: './sans/roman/400.ttf',
-			weight: '400',
-			style: 'normal',
-		},
-		{
 			path: './sans/roman/400.woff2',
 			weight: '400',
 			style: 'normal',
-		},
-		{
-			path: './sans/italic/400.ttf',
-			weight: '400',
-			style: 'italic',
 		},
 		{
 			path: './sans/italic/400.woff2',
@@ -59,19 +49,9 @@ export const sans = localFont({
 			style: 'italic',
 		},
 		{
-			path: './sans/roman/500.ttf',
-			weight: '500',
-			style: 'normal',
-		},
-		{
 			path: './sans/roman/500.woff2',
 			weight: '500',
 			style: 'normal',
-		},
-		{
-			path: './sans/italic/500.ttf',
-			weight: '500',
-			style: 'italic',
 		},
 		{
 			path: './sans/italic/500.woff2',
