@@ -64,7 +64,6 @@ export const sans = localFont({
 	variable: '--sans',
 });
 
-// Six letters of eight typefaces, for the word "everyone". The weight is which one.
 export const everyone = localFont({
 	src: [
 		{ path: './everyone/didone.woff2', weight: '100' },

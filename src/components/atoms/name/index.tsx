@@ -8,7 +8,6 @@ import light from './light';
 const words = ['Sergio', ' Garcia', ' Gallego'];
 const sizes = ['sm', 'md', 'lg'];
 
-// How wide the heading font has each letter at its heaviest, in ems, with the letter spacing of the name.
 const widths: Record<string, number> = {
 	' ': 0.21,
 	S: 0.664,
@@ -27,7 +26,6 @@ const SPACING = -0.0375;
 const widthOf = (text: string) =>
 	text.split('').reduce((sum, letter) => sum + widths[letter] + SPACING, 0);
 
-// For each length of the name: how far a letter is from the middle, and how late it lands, on a curve.
 function placeOf(word: number, position: number) {
 	const before =
 		widthOf(

@@ -1,7 +1,6 @@
-const LONG = 300; // in milliseconds, after which it is a long press
-const FAR = 10; // in pixels, from where it is a drag
+const LONG = 300;
+const FAR = 10;
 
-// A touch that is neither a scroll nor a long press. Not a click listener, as screen readers call an element with one clickable.
 export default function onTap(
 	element: HTMLElement,
 	tap: (event: PointerEvent) => void,

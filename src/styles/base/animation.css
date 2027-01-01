@@ -2,7 +2,6 @@
 	--ease-curtain: cubic-bezier(0.5, 0.25, 0.1, 0.995);
 }
 
-/* Times the start of the next, which it waits at, so it comes from 8 times. Two of "scale" would leave the compositor. */
 @keyframes curtain {
 	from {
 		scale: calc(8 / 1.2693);
@@ -21,7 +20,6 @@
 	}
 }
 
-/* The links under the letters that fly over them still work. */
 @keyframes passing {
 	from,
 	to {
@@ -36,10 +34,6 @@
 	}
 }
 
-/*
- * The bounce. The places of the letters open first, then each letter grows and shrinks in its turn, and the places
- * close last. No letter is ever larger than its place, so none can touch the next.
- */
 @keyframes places {
 	from {
 		translate: 0;
@@ -55,7 +49,6 @@
 	}
 }
 
-/* Times the start of the bubble, in the same way. */
 @keyframes shrink {
 	from {
 		transform: scale(calc(1 / 0.86));
@@ -89,7 +82,6 @@
 	}
 }
 
-/* The letter itself never moves or changes: its copy is drawn over it while it is not seen. */
 @keyframes unseen {
 	from,
 	to {
@@ -138,7 +130,7 @@
 	margin-bottom: 0;
 	display: flex;
 	container-type: inline-size;
-	contain: layout; /* so that the letters flying in do not make the page wider */
+	contain: layout;
 	--captured-length: initial;
 	--support-sentinel: var(--captured-length, 9999px);
 	font-kerning: none;
@@ -195,7 +187,6 @@
 		--late: var(--late-lg);
 	}
 
-	/* Out of sight, but still read out and copied. */
 	@media (max-width: 767px) {
 		& .name-text > .name-lg {
 			position: absolute;
@@ -279,7 +270,7 @@
 	}
 
 	:root:not([data-entered], [data-waits]) {
-		--lands: 0.8s; /* when the name has flown in, and all that follows counts from it */
+		--lands: 0.8s;
 		--swaps: calc(var(--lands) * 0.6);
 
 		& .name {
@@ -296,12 +287,7 @@
 		}
 
 		& .name-text {
-			transform-origin: 50% 80%; /* low, so that it is soon clear of the links below */
-			/*
-			 * Halves in size in equal times until it is twice as large as it ends, and then slows down. The two are one
-			 * curve, cubic-bezier(0.275, 0.98, 0.525, 1), cut where the copies of the letters take over: a browser draws
-			 * those once, for the largest that they get, and they would have rough edges if that was 8 times.
-			 */
+			transform-origin: 50% 80%;
 			animation:
 				curtain var(--swaps)
 				cubic-bezier(0.3096, 0.6884, 0.6001, 0.9213),
@@ -333,7 +319,6 @@
 				var(--ease-curtain) backwards;
 		}
 
-		/* The last word falls with its letters mixed, and they settle from left to right. */
 		& .slogan-last:not([data-mixed]) .glyph {
 			--out: calc(var(--lands) + 2.1s + var(--order) * 40ms);
 			animation: unseen calc(var(--out) + 0.3s);
@@ -369,7 +354,6 @@
 		}
 	}
 
-	/* Or a selected letter shows under its copy. */
 	.name-text[data-lit] .glyph::selection,
 	.slogan-last[data-mixed='now'] .glyph::selection {
 		background: Highlight;

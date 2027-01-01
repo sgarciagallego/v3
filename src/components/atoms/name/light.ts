@@ -2,22 +2,22 @@ import { isWaiting } from '@/lib/entrance';
 import isSelected from '@/utils/isSelected';
 import onTap from '@/utils/onTap';
 
-const HEAVY = 800; // how the name rests, and the heaviest that the font has
+const HEAVY = 800;
 const THIN = 200;
-const STEP = 10; // each weight is work for the browser the first time, and less than this is not seen
-const SPREAD = 0.9; // how far the light reaches along the name, in ems
-const NEAR = 56; // how far above or beside the name it starts, in pixels
-const THINS = 20; // how quickly a letter gets thin, and heavy again behind the cursor
+const STEP = 10;
+const SPREAD = 0.9;
+const NEAR = 56;
+const THINS = 20;
 const TRAILS = 9;
-const RESTS = 7; // and when the cursor has left
-const YIELDS = 26; // or when the cursor is below, where the slogan has its turn
-const WAVE = 0.75; // how long the wave of a tap lasts, in seconds
+const RESTS = 7;
+const YIELDS = 26;
+const WAVE = 0.75;
 const LONGEST = 1 / 30;
 
 type Letter = {
 	element: HTMLElement;
 	middle: number;
-	thin: number; // from 0 at rest to 1
+	thin: number;
 	speed: number;
 	weight: number;
 };
@@ -27,7 +27,6 @@ const bell = (distance: number, spread: number) =>
 
 type Box = Record<'top' | 'bottom' | 'left' | 'right' | 'below', number>;
 
-// The name rests at its heaviest, so the letters get thinner where the cursor is.
 export default function light(name: HTMLElement) {
 	const calm = matchMedia('(prefers-reduced-motion: reduce)');
 	const listeners = new AbortController();
@@ -43,7 +42,6 @@ export default function light(name: HTMLElement) {
 	let request = 0;
 	let last = 0;
 
-	// In pixels of the page, so that scrolling does not change them. Not while the name comes in.
 	function measured() {
 		if (em) return true;
 		if (
@@ -62,7 +60,6 @@ export default function light(name: HTMLElement) {
 			bottom: rect.bottom + scrollY,
 			left: rect.left + scrollX,
 			right: rect.right + scrollX,
-			// Not as far as what comes next, which has an effect of its own.
 			below: next ? Math.max(gap / 2, 1) : NEAR,
 		};
 		em = Number.parseFloat(getComputedStyle(name).fontSize);
@@ -125,13 +122,11 @@ export default function light(name: HTMLElement) {
 			const pull =
 				wave || to > letter.thin ? THINS : pointer ? TRAILS : release;
 
-			// A spring that never overshoots, worked out exactly, so that it is the same at any frame rate.
 			const off = letter.thin - to;
 			const push = letter.speed + off * pull;
 			const left = Math.exp(-pull * step);
 			letter.thin = to + (off + push * step) * left;
 			letter.speed = (letter.speed - push * pull * step) * left;
-			// Closer than half a step of weight, and slow.
 			if (
 				Math.abs(to - letter.thin) > 0.01 ||
 				Math.abs(letter.speed) > 0.1
@@ -172,7 +167,6 @@ export default function light(name: HTMLElement) {
 	});
 	resizes.observe(name);
 
-	// Works out the light from where the pointer was last, as the page can move under it.
 	function look() {
 		if (!cursor || calm.matches || !measured()) return;
 
@@ -184,7 +178,6 @@ export default function light(name: HTMLElement) {
 		);
 		release = y > box.bottom ? YIELDS : RESTS;
 
-		// At once, as the copies would hide the colour that the browser gives to selected letters.
 		if (isSelected(name)) {
 			if (request || pointer) rest();
 			return;
@@ -193,7 +186,6 @@ export default function light(name: HTMLElement) {
 		const near = away < 1;
 		if (!near && !pointer) return;
 
-		// Grows slowly at first, and fastest half way.
 		const strength = (1 - away) ** 2 * (1 + 2 * away);
 		pointer = near ? { x, strength } : undefined;
 		start();
@@ -206,7 +198,6 @@ export default function light(name: HTMLElement) {
 	}
 
 	addEventListener('pointermove', follow, { passive: true, signal });
-	// Comes without a movement, for a pointer that was there before the page.
 	addEventListener('pointerover', follow, { passive: true, signal });
 	addEventListener('scroll', look, { passive: true, signal });
 	document.addEventListener('selectionchange', look, { signal });

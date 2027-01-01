@@ -120,7 +120,7 @@
 	}
 
 	& > a:focus-visible {
-		outline: 2px solid transparent; /* seen in forced colours, which leave out the shadow */
+		outline: 2px solid transparent;
 		box-shadow: 0 0 0 var(--spacing-x1) var(--color-text);
 	}
 

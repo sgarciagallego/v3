@@ -1,11 +1,8 @@
-// The name and the slogan come in once a visit. The style sheet leaves that out when this is on <html>.
 const mark = 'entered';
 
-// On <html> until the name can come in: with its own font, and once the page has been drawn.
 const wait = 'waits';
-const LONGEST = 1200; // without the font by then, in milliseconds, the finished header shows instead
+const LONGEST = 1200;
 
-// Runs before the first paint, as part of the page.
 export const recall = `(() => {
 	const { dataset } = document.documentElement;
 	try {
@@ -35,16 +32,13 @@ export const isWaiting = () => wait in document.documentElement.dataset;
 export function remember() {
 	try {
 		sessionStorage.setItem(mark, '1');
-	} catch {
-		// Without storage, it comes in again after a reload.
-	}
+	} catch {}
 }
 
 export function skip() {
 	document.documentElement.dataset[mark] = '';
 }
 
-// Turns the entrance off when it is over, or another width, which shows more of the name, would start parts of it again.
 export function finish(header: HTMLElement) {
 	const listeners = new AbortController();
 	const { signal } = listeners;

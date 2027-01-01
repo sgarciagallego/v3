@@ -4,9 +4,8 @@ import onTap from '@/utils/onTap';
 import { facesOf, mixes } from './mixes';
 
 const calm = '(prefers-reduced-motion: reduce)';
-const SETTLES = 700; // when the letters begin to settle, in milliseconds
+const SETTLES = 700;
 
-// Gives each letter two other faces, the nearest to the pointer first. The style sheet settles them.
 export default function mix(word: HTMLElement) {
 	const letters = [...word.querySelectorAll<HTMLElement>('.glyph')];
 	const listeners = new AbortController();
@@ -16,7 +15,6 @@ export default function mix(word: HTMLElement) {
 	let began = Number.POSITIVE_INFINITY;
 	let waits: number | undefined;
 
-	// Ready before the first hover, as a visitor who comes back has not seen them fall.
 	if (!matchMedia(calm).matches) {
 		const family = getComputedStyle(word).getPropertyValue('--everyone');
 		for (const { font } of mixes[0]) {
@@ -25,12 +23,10 @@ export default function mix(word: HTMLElement) {
 	}
 
 	function start(x: number) {
-		// One that has not settled goes on, so that quick movements do not cut it short.
 		if (matchMedia(calm).matches || moves().length || isSelected(word)) {
 			return;
 		}
 
-		// Ends the entrance, and measuring makes the browser notice, or it would not start again.
 		word.dataset.mixed = 'before';
 		const { left, width } = word.getBoundingClientRect();
 		const from = ((x - left) / width) * letters.length - 0.5;
@@ -64,7 +60,6 @@ export default function mix(word: HTMLElement) {
 		'pointerenter',
 		({ pointerType, clientX }) => {
 			if (pointerType === 'touch') return;
-			// One who comes back while it settles gets the next mix after it, or the word would seem to ignore them.
 			if (moves().length && performance.now() - began > SETTLES) {
 				waits = clientX;
 			} else start(clientX);
